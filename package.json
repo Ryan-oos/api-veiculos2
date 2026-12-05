@@ -1,0 +1,36 @@
+{
+  "name": "gerenciamento-veiculos2",
+  "version": "1.0.0",
+  "description": "trabalho gerenciamento-veiculos2 — API REST de Gerenciamento de Veículos com autenticação JWT em Node.js, Express, Knex e PostgreSQL",
+  "author": "Ryan da Silva",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs'),path=require('path'),cp=require('child_process');function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.js'))cp.execFileSync(process.execPath,['--check',p],{stdio:'inherit'})}}walk('src');cp.execFileSync(process.execPath,['--check','knexfile.js'],{stdio:'inherit'});console.log('Build check passed.')\"",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "test": "node --test"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "knex",
+    "postgresql",
+    "jwt",
+    "bcrypt",
+    "api-rest"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
+    "@neondatabase/serverless": "^1.2.2",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "pg": "^8.13.1"
+  }
+}
